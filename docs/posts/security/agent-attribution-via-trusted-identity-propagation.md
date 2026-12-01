@@ -92,9 +92,8 @@ EDIT: I forgot the obligatory CloudTrail JSON that is a hallmark of about 30%
 of my blog posts. Here's what an event in CloudTrail looks like when a laptop
 uses this tool to authenticate to AWS:
 
-```json5
+```json
 {
-  // boring stuff truncated
   "userIdentity": {
     "type": "AssumedRole",
     "principalId": "AROA45JVDZBV6VPLJ4YG3:aidan@amp",
