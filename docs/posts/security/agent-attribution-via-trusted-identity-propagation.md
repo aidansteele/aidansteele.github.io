@@ -88,6 +88,56 @@ call out.
   environment anyway. This is is designed more for improving operations, rather
   than locking things down.
 
+EDIT: I forgot the obligatory CloudTrail JSON that is a hallmark of about 30% 
+of my blog posts. Here's what an event in CloudTrail looks like when a laptop
+uses this tool to authenticate to AWS:
+
+```json5
+{
+  // boring stuff truncated
+  "userIdentity": {
+    "type": "AssumedRole",
+    "principalId": "AROA45JVDZBV6VPLJ4YG3:aidan@amp",
+    "arn": "arn:aws:sts::887559014507:assumed-role/agent-creds-demo/aidan@amp",
+    "accountId": "887559014507",
+    "sessionContext": {
+      "sessionIssuer": {
+        "type": "Role",
+        "arn": "arn:aws:iam::887559014507:role/agent-creds-demo",
+        "userName": "agent-creds-demo"
+      },
+      "webIdFederationData": {
+        "federatedProvider": "arn:aws:iam::887559014507:oidc-provider/issuer.agent-creds.mumululu.xyz",
+        "attributes": {}
+      },
+      "attributes": { "creationDate": "2026-12-01T11:22:44Z", "mfaAuthenticated": "false" }
+    },
+    "onBehalfOf": {
+      "federatedProviderArn": "arn:aws:iam::887559014507:oidc-provider/issuer.agent-creds.mumululu.xyz",
+      "subject": "aidan",
+      "subjectType": "user",
+      "issuer": "issuer.agent-creds.mumululu.xyz"
+    },
+    "transactionContext": {
+      "IdentityProvider": {
+        "agent": "amp",
+		"agent_session": "T-01a23088-452b-732d-aa36-8e4103be2f0d",
+        "device_serial": "J67WRH06T2",
+        "agent_evidence": "env"
+      }
+    }
+  },
+  "eventTime": "2026-12-01T11:22:45Z",
+  "eventSource": "sts.amazonaws.com",
+  "eventName": "GetCallerIdentity",
+  "awsRegion": "us-east-1",
+  "sourceIPAddress": "103.138.244.98",
+  "userAgent": "aws-cli/2.42.7 ... md/command#sts.get-caller-identity",
+  "eventType": "AwsApiCall",
+  "recipientAccountId": "887559014507"
+}
+```
+
 ## Where to from here?
 
 This isn't even touching `sts:GetScopedCredentials`, which also [launched][scoped-creds]
