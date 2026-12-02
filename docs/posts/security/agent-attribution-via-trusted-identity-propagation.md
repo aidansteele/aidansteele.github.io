@@ -155,6 +155,11 @@ trusted token issuers to access IAM roles on behalf of people (see my other
 [post][tti]), but those tokens can't yet be configured to be used for TIP.
 I'm sure it's coming soon.
 
+Second EDIT: I mentioned that this is a proof-of-concept, but it's worth noting
+that App Attest keys are deleted upon reinstallation, so they are not durable.
+In a realistic implementation a company would likely use Apple's Managed
+Device Attestation via MDM as part of the solution. 
+
 [tip]: https://aws.amazon.com/blogs/security/know-the-identity-behind-the-role-authorize-and-audit-with-trusted-identity-propagation/
 [old-post]: /blog/2021/10/12/aws-iam-oidc-idps-need-more-controls.html
 [demo]: https://github.com/aidansteele/aws-creds
