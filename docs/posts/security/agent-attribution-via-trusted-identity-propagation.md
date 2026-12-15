@@ -160,6 +160,22 @@ that App Attest keys are deleted upon reinstallation, so they are not durable.
 In a realistic implementation a company would likely use Apple's Managed
 Device Attestation via MDM as part of the solution. 
 
+Third EDIT: A significant mea culpa. I had an agent write this code. The agent managed
+to introduce a significant flaw: it didn't check that the app was codesigned with
+the correct type of identity. An ad hoc codesigning identity was treated equivalently
+to a Developer ID. Apple clearly documents the necessity of checking this field,
+and I missed it (transitively via my agent missing it). This is a good reminder
+that Opus 5.5 isn't perfect and code should be carefully reviewed. My sincere thanks
+to Arian van Putten for identifying this and DMing me on Twitter to let me know about
+the bug.
+
+As part of the fix, I learned that the binary has to be built with a macOS 27 target in
+order to have the correct metadata included in the App Attest assertion. Go defaults
+to macOS 26, so it requires a `-macsdk=27.0` flag. I also took the opportunity to
+add checking for SIP - a machine without SIP is much less trustworthy. I also dug
+further and realised that the Secure Enclave keys were not bound to my application.
+That was another significant flaw that has since been fixed.
+
 [tip]: https://aws.amazon.com/blogs/security/know-the-identity-behind-the-role-authorize-and-audit-with-trusted-identity-propagation/
 [old-post]: /blog/2021/10/12/aws-iam-oidc-idps-need-more-controls.html
 [demo]: https://github.com/aidansteele/aws-creds
